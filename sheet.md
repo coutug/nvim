@@ -17,10 +17,11 @@ This configuration is based on LazyVim. Most mappings below come from LazyVim; m
 | `<leader>e` | n | Open Yazi at project root |
 | `<leader>E` | n | Open Yazi in buffer directory |
 | `<leader>t` | n | Toggle floating terminal at project root |
+| `<M-t>` | n, t | Focus root floating terminal; hide it if already focused (**Custom**) |
 | `<leader>T` | n | Toggle floating terminal in buffer directory |
 | `<leader>lg` | n | Open Lazygit at Git root (requires `lazygit`) |
 | `<leader>h` | n | Open Htop in a floating terminal (requires `htop`) |
-| `<M-o>` | n, t | Toggle OpenCode floating terminal and resume its last session (**Custom**) |
+| `<M-o>` | n, t | Focus OpenCode floating terminal; hide it if already focused; resume its last session (**Custom**) |
 | `<leader>ze` | n | Encrypt file if needed, then edit with SOPS |
 | `<leader>mp` | n, Markdown | Toggle Markview preview for current buffer |
 | `<leader>ms` | n, Markdown | Toggle Markview split preview |
@@ -45,7 +46,7 @@ For operator ranges, follow `<leader>or` with a Vim motion, such as `<leader>ori
 
 The plugin targets the most recently updated root session for Neovim's current working directory (`:pwd`), not necessarily the session currently displayed in the TUI. New sessions use OpenCode's configured default agent (`plan` here); existing sessions keep their selected agent. File contexts refer to disk, so save edits before sending. The plugin listens for permission events across the shared OpenCode server, not only the current project; edit previews depend on OpenCode requesting permission.
 
-Press `<M-o>` directly from the OpenCode terminal to hide it, or from Neovim to show/focus it. The terminal runs `opencode --continue` so a fresh terminal resumes the last session. Hiding the terminal keeps its process alive. Keep `Esc` available to the OpenCode TUI. Lualine shows the `opencode.nvim` server status.
+Press `<M-o>` to focus or hide OpenCode, and `<M-t>` to focus or hide the root shell. Each mapping works from Neovim or terminal mode. When its target is already focused, the mapping hides it; when hidden or unfocused, it shows and focuses it. The shell mapping targets the same root terminal as `<leader>t` (terminal count 1), so both mappings reuse one shell. These mappings let you switch between OpenCode and a running shell command without closing either process. The OpenCode terminal runs `opencode --continue` so a fresh terminal resumes the last session. Keep `Esc` available to the OpenCode TUI. Lualine shows the `opencode.nvim` server status.
 
 ## Navigation and editing
 

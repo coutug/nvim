@@ -20,9 +20,21 @@ return {
       function()
         Snacks.terminal.toggle(nil, {
           cwd = LazyVim.root(),
+          count = 1,
         })
       end,
       desc = "Terminal (Root Dir)",
+    },
+    {
+      "<M-t>",
+      function()
+        Snacks.terminal.focus(nil, {
+          cwd = LazyVim.root(),
+          count = 1,
+        })
+      end,
+      mode = { "n", "t" },
+      desc = "Focus Root Terminal",
     },
     {
       "<leader>T",
