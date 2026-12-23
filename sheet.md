@@ -139,6 +139,15 @@ Press `<M-o>` to focus or hide OpenCode, and `<M-t>` to focus or hide the root s
 | `<leader>ghp` | n | Preview changed hunk |
 | `<leader>ghb` | n | Detailed line blame |
 
+## CSV view
+
+| Keys | Mode | Action |
+| --- | --- | --- |
+| `<leader>uv` | n | Toggle CSV/TSV table view for the current buffer |
+| `<Tab>` / `<S-Tab>` | n, v | Move to the next / previous field while enabled |
+| `<Enter>` / `<S-Enter>` | n, v | Move down / up in the same column while enabled |
+| `if` / `af` | o, x | Select inside / around a field while enabled (`cif` changes its contents) |
+
 ## UI, options, and sessions
 
 | Keys | Mode | Action |
